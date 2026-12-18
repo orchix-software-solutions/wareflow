@@ -25,9 +25,15 @@ const STATUS_CONFIG: Record<
   },
   suspended: {
     dot: "bg-[#DC3545]",
-    text: "text-[#1D4ED8]",
+    text: "text-brand-600",
     bg: "bg-[rgba(220,53,69,0.08)]",
     label: "Suspended",
+  },
+  draft: {
+    dot: "bg-[#94A3B8]",
+    text: "text-[#475569]",
+    bg: "bg-[rgba(148,163,184,0.12)]",
+    label: "Draft",
   },
 };
 

@@ -21,6 +21,19 @@ export const resetPasswordSchema = z.object({
   newPassword: passwordSchema,
 });
 
+export const registerSchema = z.object({
+  organizationName: z
+    .string()
+    .trim()
+    .min(2, "Organization name must be at least 2 characters")
+    .max(100),
+  firstName: z.string().trim().min(1, "First name is required"),
+  lastName: z.string().trim().min(1, "Last name is required"),
+  email: z.string().trim().toLowerCase().email("Invalid email address"),
+  password: passwordSchema,
+});
+
+export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
 export type VerifyOtpInput = z.infer<typeof verifyOtpSchema>;

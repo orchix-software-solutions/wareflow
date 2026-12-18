@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -215,6 +216,13 @@ export function LoginForm() {
 
       {/* Form */}
       <div key={activeTab}>{activeTab === "email" ? <EmailForm /> : <UsernameForm />}</div>
+
+      <p className="mt-6 text-center text-[13px] text-slate-500">
+        Don&apos;t have an account?{" "}
+        <Link href="/register" className="font-medium text-brand-600 hover:text-brand-700">
+          Create one
+        </Link>
+      </p>
     </div>
   );
 }

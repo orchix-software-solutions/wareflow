@@ -31,13 +31,21 @@ export function DashboardHeader() {
         {actions && <div className="flex items-center gap-2">{actions}</div>}
 
         <div className="flex items-center gap-0.5">
-          <HeaderSearch />
-          <HeaderScanner />
-          <HeaderQuickCreate />
+          <span data-tour="search" className="inline-flex">
+            <HeaderSearch />
+          </span>
+          <span data-tour="scanner" className="inline-flex">
+            <HeaderScanner />
+          </span>
+          <span data-tour="quick-create" className="inline-flex">
+            <HeaderQuickCreate />
+          </span>
 
           <span className="mx-1.5 h-5 w-px bg-slate-200" />
 
-          <HeaderNotifications />
+          <span data-tour="inbox" className="inline-flex">
+            <HeaderNotifications />
+          </span>
           <HeaderThemeToggle />
           <HeaderSettings />
         </div>

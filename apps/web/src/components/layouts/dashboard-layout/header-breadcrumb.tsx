@@ -13,9 +13,9 @@ const SEGMENT_LABELS: Record<string, string> = {
   brands: "Brands",
   units: "Units",
   variants: "Product Variants",
-  "price-lists": "Price Lists",
   "import-export": "Import & Export",
   inventory: "Inventory",
+  "stock-overview": "Stock Overview",
   movements: "Stock Movements",
   adjustments: "Stock Adjustments",
   transfers: "Stock Transfers",
@@ -28,25 +28,34 @@ const SEGMENT_LABELS: Record<string, string> = {
   racks: "Racks",
   bins: "Bins",
   purchases: "Purchases",
+  "purchase-orders": "Purchase Orders",
   "goods-received": "Goods Received",
   returns: "Returns",
   suppliers: "Suppliers",
   sales: "Sales",
+  orders: "Orders",
   quotations: "Quotations",
-  invoices: "Invoices",
   customers: "Customers",
   pos: "Point of Sale",
   "new-sale": "New Sale",
   registers: "Registers",
   transactions: "Transactions",
   receipts: "Receipts",
-  reports: "Reports",
-  "profit-loss": "Profit & Loss",
+  rfq: "RFQ",
+  bom: "Bill of Materials",
+  "semi-finished-goods": "Semi-Finished Goods",
+  "batch-lot-tracking": "Batch/Lot Tracking",
+  finance: "Finance",
+  "gst-reports": "GST Reports",
   users: "Users",
   roles: "Roles",
   permissions: "Permissions",
   settings: "Settings",
-  company: "Company",
+  company: "Company Settings",
+  general: "General Settings",
+  theme: "Theme",
+  "logo-favicon": "Logo & Favicon",
+  webhooks: "Webhooks",
   branches: "Branches",
   taxes: "Taxes",
   currency: "Currency",
@@ -58,12 +67,20 @@ const SEGMENT_LABELS: Record<string, string> = {
   activity: "Activity",
 };
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export function HeaderBreadcrumb() {
   const pathname = usePathname();
   const segments = pathname.split("/").filter(Boolean);
 
   const crumbs = segments.map((seg, i) => ({
-    label: SEGMENT_LABELS[seg] ?? seg,
+    label:
+      SEGMENT_LABELS[seg] ??
+      (UUID.test(seg) ? "Details" : undefined) ??
+      seg
+        .split("-")
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(" "),
     href: "/" + segments.slice(0, i + 1).join("/"),
     isLast: i === segments.length - 1,
   }));

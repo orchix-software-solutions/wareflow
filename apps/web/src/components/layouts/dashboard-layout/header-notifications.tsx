@@ -1,97 +1,91 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
+import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
-import { Bell, CheckCircle2, AlertTriangle, Info, Package, Check } from "lucide-react";
+import { AlertTriangle, Bell, Check, CheckCircle2, PackageX, Truck, Clock } from "lucide-react";
 import { HeaderBtn } from "./header-btn";
+import { apiClient, type ApiError } from "@/services/api-client";
 import { cn } from "@/lib/utils";
 
-type NotifType = "success" | "warning" | "info";
-
-interface Notification {
+interface InboxItem {
   id: string;
-  type: NotifType;
+  kind: "out_of_stock" | "low_stock" | "so_overdue" | "so_to_ship" | "po_late";
+  severity: "critical" | "warning" | "info";
   title: string;
   body: string;
-  time: string;
-  read: boolean;
+  href: string;
+  at: string;
 }
 
-const INIT_NOTIFS: Notification[] = [
-  {
-    id: "1",
-    type: "info",
-    title: "New Purchase Order",
-    body: "PO-2024-0045 has been created and is awaiting approval.",
-    time: "2m ago",
-    read: false,
-  },
-  {
-    id: "2",
-    type: "warning",
-    title: "Low Stock Alert",
-    body: "3 products are running below minimum stock levels.",
-    time: "18m ago",
-    read: false,
-  },
-  {
-    id: "3",
-    type: "success",
-    title: "Transfer Completed",
-    body: "Stock transfer #ST-0012 to Warehouse B is complete.",
-    time: "1h ago",
-    read: false,
-  },
-  {
-    id: "4",
-    type: "info",
-    title: "System Maintenance",
-    body: "Scheduled maintenance tonight at 2:00 AM — 15 minutes downtime.",
-    time: "3h ago",
-    read: true,
-  },
-  {
-    id: "5",
-    type: "success",
-    title: "Invoice Paid",
-    body: "Invoice #INV-0892 from Acme Corp has been marked as paid.",
-    time: "5h ago",
-    read: true,
-  },
-];
-
-const ICON_MAP: Record<NotifType, React.ElementType> = {
-  success: CheckCircle2,
-  warning: AlertTriangle,
-  info: Info,
+const KIND_ICON: Record<InboxItem["kind"], React.ElementType> = {
+  out_of_stock: PackageX,
+  low_stock: AlertTriangle,
+  so_overdue: Clock,
+  so_to_ship: Truck,
+  po_late: Clock,
 };
 
-const COLOR_MAP: Record<NotifType, string> = {
-  success: "text-emerald-600 bg-emerald-50",
+const SEVERITY_STYLE: Record<InboxItem["severity"], string> = {
+  critical: "text-red-600 bg-red-50",
   warning: "text-amber-600 bg-amber-50",
   info: "text-brand-600 bg-brand-50",
 };
 
+const FILTERS = [
+  { id: "all", label: "All" },
+  { id: "stock", label: "Stock" },
+  { id: "orders", label: "Orders" },
+] as const;
+type Filter = (typeof FILTERS)[number]["id"];
+
+const isStock = (i: InboxItem) => i.kind === "out_of_stock" || i.kind === "low_stock";
+
+// ponytail: "seen" lives in this browser only; move to a per-user table if it must sync across devices.
+const SEEN_KEY = "wareflow-inbox-seen";
+const loadSeen = () => new Set<string>(JSON.parse(localStorage.getItem(SEEN_KEY) ?? "[]"));
+
+function timeAgo(iso: string): string {
+  const mins = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+  if (mins < 60) return `${Math.max(1, mins)}m ago`;
+  const hrs = Math.round(mins / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  const days = Math.round(hrs / 24);
+  return days < 30
+    ? `${days}d ago`
+    : new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+}
+
 export function HeaderNotifications() {
   const [open, setOpen] = useState(false);
-  const [notifs, setNotifs] = useState(INIT_NOTIFS);
+  const [filter, setFilter] = useState<Filter>("all");
+  const [seen, setSeen] = useState<Set<string>>(new Set());
 
-  const unread = notifs.filter((n) => !n.read).length;
+  useEffect(() => setSeen(loadSeen()), []);
 
-  const markAllRead = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setNotifs((prev) => prev.map((n) => ({ ...n, read: true })));
+  const { data: items = [], isLoading } = useQuery<InboxItem[], ApiError>({
+    queryKey: ["dashboard", "inbox"],
+    queryFn: () => apiClient.get<InboxItem[]>("/dashboard/inbox"),
+    refetchInterval: 60_000,
+  });
+
+  const persist = (next: Set<string>) => {
+    setSeen(next);
+    localStorage.setItem(SEEN_KEY, JSON.stringify([...next]));
   };
 
-  const markRead = (id: string) => {
-    setNotifs((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)));
-  };
+  const unread = items.filter((i) => !seen.has(i.id)).length;
+  const visible = items.filter(
+    (i) => filter === "all" || (filter === "stock" ? isStock(i) : !isStock(i)),
+  );
+  const critical = items.filter((i) => i.severity === "critical").length;
 
   return (
     <DropdownMenu.Root open={open} onOpenChange={setOpen}>
       <DropdownMenu.Trigger asChild>
-        <HeaderBtn tooltip="Notifications" badge={unread} active={open}>
+        <HeaderBtn tooltip="Inbox" badge={unread} active={open}>
           <Bell className="h-[18px] w-[18px]" />
         </HeaderBtn>
       </DropdownMenu.Trigger>
@@ -101,94 +95,110 @@ export function HeaderNotifications() {
           <DropdownMenu.Portal forceMount>
             <DropdownMenu.Content align="end" sideOffset={6} asChild>
               <motion.div
-                className="z-50 w-[360px] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl"
+                className="z-50 w-[380px] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl"
                 initial={{ opacity: 0, scale: 0.96, y: -4 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: -4 }}
                 transition={{ duration: 0.15 }}
               >
-                {/* Header */}
-                <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
-                  <div className="flex items-center gap-2">
-                    <p className="text-[14px] font-semibold text-slate-900">Notifications</p>
+                <div className="px-4 pb-2 pt-3">
+                  <div className="flex items-center justify-between">
+                    <p className="text-[14px] font-semibold text-slate-900">Inbox</p>
                     {unread > 0 && (
-                      <span className="rounded-full bg-brand-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                        {unread}
-                      </span>
+                      <button
+                        type="button"
+                        onClick={() => persist(new Set([...seen, ...items.map((i) => i.id)]))}
+                        className="flex items-center gap-1 text-[12px] font-medium text-brand-600 hover:text-brand-700"
+                      >
+                        <Check className="h-3.5 w-3.5" />
+                        Mark all read
+                      </button>
                     )}
                   </div>
-                  {unread > 0 && (
-                    <button
-                      type="button"
-                      onClick={markAllRead}
-                      className="flex items-center gap-1 text-[12px] font-medium text-brand-600 hover:text-brand-700"
-                    >
-                      <Check className="h-3.5 w-3.5" />
-                      Mark all read
-                    </button>
-                  )}
+                  <p className="text-[12px] text-slate-500">
+                    {items.length === 0
+                      ? "Nothing needs attention"
+                      : `${items.length} need attention${critical ? ` · ${critical} urgent` : ""}`}
+                  </p>
+                  <div className="mt-2.5 flex gap-1">
+                    {FILTERS.map((f) => (
+                      <button
+                        key={f.id}
+                        type="button"
+                        onClick={() => setFilter(f.id)}
+                        className={cn(
+                          "rounded-md px-2.5 py-1 text-[12px] font-medium transition-colors",
+                          filter === f.id
+                            ? "bg-slate-900 text-white"
+                            : "text-slate-500 hover:bg-slate-100",
+                        )}
+                      >
+                        {f.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
-                {/* List */}
-                <ul className="max-h-[380px] divide-y divide-slate-50 overflow-y-auto">
-                  {notifs.map((n) => {
-                    const Icon = ICON_MAP[n.type];
+                <ul className="max-h-[400px] overflow-y-auto border-t border-slate-100">
+                  {isLoading && (
+                    <li className="px-4 py-8 text-center text-[13px] text-slate-400">Loading…</li>
+                  )}
+                  {!isLoading && visible.length === 0 && (
+                    <li className="flex flex-col items-center gap-2 px-4 py-10 text-center">
+                      <CheckCircle2 className="h-8 w-8 text-emerald-500" />
+                      <p className="text-[13px] font-medium text-slate-700">All clear</p>
+                      <p className="text-[12px] text-slate-400">
+                        Nothing here needs your attention.
+                      </p>
+                    </li>
+                  )}
+                  {visible.map((item) => {
+                    const Icon = KIND_ICON[item.kind];
+                    const isUnread = !seen.has(item.id);
                     return (
-                      <li key={n.id}>
-                        <button
-                          type="button"
-                          onClick={() => markRead(n.id)}
-                          className={cn(
-                            "flex w-full items-start gap-3 px-4 py-3.5 text-left transition-colors hover:bg-slate-50",
-                            !n.read && "bg-brand-50/40",
-                          )}
+                      <li key={item.id} className="border-b border-slate-50 last:border-0">
+                        <Link
+                          href={item.href}
+                          onClick={() => {
+                            persist(new Set([...seen, item.id]));
+                            setOpen(false);
+                          }}
+                          className="flex items-start gap-3 px-4 py-3 transition-colors hover:bg-slate-50"
                         >
                           <span
                             className={cn(
                               "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
-                              COLOR_MAP[n.type],
+                              SEVERITY_STYLE[item.severity],
                             )}
                           >
                             <Icon className="h-4 w-4" />
                           </span>
                           <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-start justify-between gap-2">
                               <p
                                 className={cn(
-                                  "text-[13px] leading-snug",
-                                  n.read
-                                    ? "font-normal text-slate-700"
-                                    : "font-semibold text-slate-900",
+                                  "truncate text-[13px] leading-snug",
+                                  isUnread ? "font-semibold text-slate-900" : "text-slate-700",
                                 )}
                               >
-                                {n.title}
+                                {item.title}
                               </p>
-                              {!n.read && (
-                                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600" />
-                              )}
+                              <span className="shrink-0 text-[11px] text-slate-400">
+                                {timeAgo(item.at)}
+                              </span>
                             </div>
-                            <p className="mt-0.5 line-clamp-2 text-[12px] leading-relaxed text-slate-500">
-                              {n.body}
+                            <p className="mt-0.5 truncate text-[12px] text-slate-500">
+                              {item.body}
                             </p>
-                            <p className="mt-1 text-[11px] text-slate-400">{n.time}</p>
                           </div>
-                        </button>
+                          {isUnread && (
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600" />
+                          )}
+                        </Link>
                       </li>
                     );
                   })}
                 </ul>
-
-                {/* Footer */}
-                <div className="border-t border-slate-100 px-4 py-2.5">
-                  <button
-                    type="button"
-                    className="flex w-full items-center justify-center gap-1.5 text-[12px] font-medium text-brand-600 hover:text-brand-700"
-                    onClick={() => setOpen(false)}
-                  >
-                    <Package className="h-3.5 w-3.5" />
-                    View all notifications
-                  </button>
-                </div>
               </motion.div>
             </DropdownMenu.Content>
           </DropdownMenu.Portal>

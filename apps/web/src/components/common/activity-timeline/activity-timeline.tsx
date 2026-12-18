@@ -56,7 +56,7 @@ export function ActivityTimeline({ items, isLoading = false }: ActivityTimelineP
           )}
           <span
             className="mt-1.5 h-2 w-2 shrink-0 rounded-full"
-            style={{ backgroundColor: item.color ?? "#2563EB" }}
+            style={{ backgroundColor: item.color ?? "var(--brand-600)" }}
           />
           <div className="flex min-w-0 flex-1 items-start justify-between gap-3">
             <p className="min-w-0 truncate text-[13px] text-slate-900">{item.description}</p>

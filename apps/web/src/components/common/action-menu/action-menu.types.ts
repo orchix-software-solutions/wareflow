@@ -5,6 +5,8 @@ export interface ActionMenuItem {
   onClick: () => void;
   destructive?: boolean;
   disabled?: boolean;
+  /** Omit the item entirely (e.g. missing permission). */
+  hidden?: boolean;
   separatorBefore?: boolean;
 }
 

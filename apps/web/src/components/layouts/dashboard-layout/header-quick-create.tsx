@@ -7,48 +7,101 @@ import { useRouter } from "next/navigation";
 import {
   Plus,
   Package,
+  PackageCheck,
   ShoppingCart,
   TrendingUp,
   Warehouse,
   Users,
   FileText,
-  Tag,
   Truck,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import type { Permission } from "@wareflow/shared";
+import { useCan } from "@/hooks/use-can";
 import { HeaderBtn } from "./header-btn";
 
-const GROUPS = [
+type QuickItem = { label: string; icon: LucideIcon; href: string; permission: Permission };
+
+const GROUPS: { label: string; items: QuickItem[] }[] = [
   {
     label: "Products",
     items: [
-      { label: "New Product", icon: Package },
-      { label: "New Category", icon: Tag, href: "/products/categories/create" },
+      {
+        label: "New Product",
+        href: "/dashboard/products/create",
+        permission: "products.create",
+        icon: Package,
+      },
     ],
   },
   {
     label: "Purchasing",
     items: [
-      { label: "New Purchase Order", icon: ShoppingCart },
-      { label: "New Supplier", icon: Truck },
+      {
+        label: "New Purchase Order",
+        href: "/dashboard/purchases/purchase-orders/create",
+        permission: "purchase_orders.create",
+        icon: ShoppingCart,
+      },
+      {
+        label: "Receive Goods",
+        href: "/dashboard/purchases/goods-received/create",
+        permission: "goods_received.create",
+        icon: PackageCheck,
+      },
+      {
+        label: "New Supplier",
+        href: "/dashboard/purchases/suppliers/create",
+        permission: "suppliers.create",
+        icon: Truck,
+      },
     ],
   },
   {
     label: "Sales",
     items: [
-      { label: "New Sales Order", icon: TrendingUp },
-      { label: "New Quotation", icon: FileText },
-      { label: "New Customer", icon: Users },
+      {
+        label: "New Sales Order",
+        href: "/dashboard/sales/orders/create",
+        permission: "sales_orders.create",
+        icon: TrendingUp,
+      },
+      {
+        label: "New Quotation",
+        href: "/dashboard/sales/quotations/create",
+        permission: "quotations.create",
+        icon: FileText,
+      },
+      {
+        label: "New Customer",
+        href: "/dashboard/sales/customers/create",
+        permission: "customers.create",
+        icon: Users,
+      },
     ],
   },
   {
     label: "Warehouse",
-    items: [{ label: "New Transfer Request", icon: Warehouse }],
+    items: [
+      {
+        label: "New Warehouse",
+        href: "/dashboard/warehouses/create",
+        permission: "warehouses.create",
+        icon: Warehouse,
+      },
+    ],
   },
 ];
 
 export function HeaderQuickCreate() {
   const [open, setOpen] = useState(false);
   const router = useRouter();
+  const { can } = useCan();
+  const groups = GROUPS.map((g) => ({
+    ...g,
+    items: g.items.filter((i) => can(i.permission)),
+  })).filter((g) => g.items.length > 0);
+  if (groups.length === 0) return null;
 
   return (
     <DropdownMenu.Root open={open} onOpenChange={setOpen}>
@@ -75,7 +128,7 @@ export function HeaderQuickCreate() {
                   </p>
                 </div>
                 <div className="p-1.5">
-                  {GROUPS.map((group, gi) => (
+                  {groups.map((group, gi) => (
                     <div key={group.label}>
                       {gi > 0 && <DropdownMenu.Separator className="my-1 h-px bg-slate-100" />}
                       <p className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">

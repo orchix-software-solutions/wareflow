@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import type { ButtonProps } from "./types";
 
 const variantStyles: Record<NonNullable<ButtonProps["variant"]>, string> = {
-  primary: "bg-[#2563EB] text-white hover:bg-[#1D4ED8]",
+  primary: "bg-brand-600 text-white hover:bg-brand-700",
   secondary: "bg-[#F1F5F9] text-[#0F172A] hover:bg-[#E2E8F0]",
   ghost: "bg-transparent text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A]",
   destructive: "bg-[#DC3545] text-white hover:bg-[#B91C1C]",
@@ -44,7 +44,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         whileTap={disabled || isLoading ? undefined : { scale: 0.97 }}
         transition={{ duration: 0.1 }}
         className={cn(
-          "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[10px] font-semibold uppercase tracking-[0.05em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(37,99,235,0.25)] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+          "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[10px] font-semibold uppercase tracking-[0.05em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-ring)] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
           variantStyles[variant],
           sizeStyles[size],
           isLoading && "pointer-events-none opacity-70",

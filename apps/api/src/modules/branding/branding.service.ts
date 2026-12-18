@@ -44,6 +44,7 @@ function toBrandingResponse(assets: ApplicationAsset[]): BrandingResponse {
     logoLight: toBrandingAsset(byKey.get("logo-light")),
     logoDark: toBrandingAsset(byKey.get("logo-dark")),
     favicon: toBrandingAsset(byKey.get("favicon")),
+    companyLogo: toBrandingAsset(byKey.get("company-logo")),
   };
 }
 

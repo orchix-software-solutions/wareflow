@@ -21,6 +21,7 @@
     "axios": "^1.7.0",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
+    "driver.js": "^1.14.0",
     "framer-motion": "^11.3.0",
     "lucide-react": "^0.400.0",
     "next": "^15.0.0",
@@ -29,11 +30,13 @@
     "react-hook-form": "^7.52.0",
     "sonner": "^2.0.7",
     "tailwind-merge": "^2.4.0",
+    "xlsx": "^0.18.5",
     "zod": "^3.23.0",
     "zustand": "^4.5.0"
   },
   "devDependencies": {
     "@wareflow/config": "workspace:*",
+    "@wareflow/shared": "workspace:*",
     "typescript": "^5.5.0",
     "@types/node": "^20.17.0",
     "@types/react": "^19.0.0",

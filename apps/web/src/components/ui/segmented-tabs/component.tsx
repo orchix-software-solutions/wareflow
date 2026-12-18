@@ -20,7 +20,7 @@ export function SegmentedTabs<T extends string>({
             "flex-1 rounded-lg py-2 text-[13px] font-medium transition-all duration-200",
             activeTab === tab.id
               ? "bg-white text-brand-900 shadow-sm"
-              : "text-slate-400 hover:text-slate-600",
+              : "text-slate-500 hover:text-slate-700",
           )}
         >
           {tab.label}

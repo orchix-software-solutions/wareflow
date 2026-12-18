@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS "email_settings" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"provider" text DEFAULT 'smtp' NOT NULL,
+	"from_name" text,
+	"from_email" text,
+	"smtp_host" text,
+	"smtp_port" integer,
+	"smtp_secure" boolean DEFAULT false NOT NULL,
+	"smtp_username" text,
+	"smtp_password_encrypted" text,
+	"smtp_ignore_tls" boolean DEFAULT false NOT NULL,
+	"smtp_require_tls" boolean DEFAULT false NOT NULL,
+	"gmail_email" text,
+	"gmail_app_password_encrypted" text,
+	"reply_to" text,
+	"connection_timeout" integer,
+	"socket_timeout" integer,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
+);

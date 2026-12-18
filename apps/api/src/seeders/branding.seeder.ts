@@ -14,8 +14,7 @@ const CURRENT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const BRANDING_DIR = path.resolve(CURRENT_DIR, "../../../../apps/web/public/branding");
 
 const BRANDING_ASSETS = [
-  { key: "logo-light", file: "logo-light.png" },
-  { key: "logo-dark", file: "logo-dark.png" },
+  // No logos: the web app falls back to the company logo, then the bundled WareFlow logo.
   { key: "favicon", file: "favicon.png" },
 ] as const;
 
@@ -40,7 +39,7 @@ function resolveMimeType(file: string): string {
  * or a transient storage outage (e.g. MinIO not running yet) would
  * permanently skip branding seeding on every future startup.
  */
-export async function seedBranding(log: SeedLogger): Promise<boolean> {
+export async function seedBranding(log: SeedLogger, orgId?: string): Promise<boolean> {
   if (!existsSync(BRANDING_DIR)) {
     log.warn({ dir: BRANDING_DIR }, "Branding assets directory not found — skipping branding seed");
     return false;
@@ -54,7 +53,7 @@ export async function seedBranding(log: SeedLogger): Promise<boolean> {
     try {
       const buffer = await readFile(filePath);
       const mimeType = resolveMimeType(asset.file);
-      const objectKey = `branding/${asset.key}-${Date.now()}${path.extname(asset.file)}`;
+      const objectKey = `${orgId ? `org/${orgId}/` : ""}branding/${asset.key}-${Date.now()}${path.extname(asset.file)}`;
 
       const uploaded = await uploadFile({ buffer, objectKey, mimeType });
 

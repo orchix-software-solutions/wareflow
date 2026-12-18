@@ -10,7 +10,7 @@ function StepProgress({ total, current }: { total: number; current: number }) {
     <div className="flex items-center gap-2">
       <div className="h-1.5 w-20 overflow-hidden rounded-full bg-[#E2E8F0]">
         <motion.div
-          className="h-full rounded-full bg-[#2563EB]"
+          className="h-full rounded-full bg-brand-600"
           initial={false}
           animate={{ width: `${pct}%` }}
           transition={{ duration: 0.35, ease: "easeInOut" }}

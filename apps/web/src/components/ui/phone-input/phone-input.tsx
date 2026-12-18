@@ -156,7 +156,7 @@ export function PhoneInput({
     error
       ? "border-[#DC3545]"
       : isFocused || dropdownOpen
-        ? "border-[#2563EB] ring-[3px] ring-[rgba(37,99,235,0.12)]"
+        ? "border-brand-600 ring-[3px] ring-[var(--brand-ring)]"
         : "border-[#E2E8F0] hover:border-[#CBD5E1]",
     disabled && "cursor-not-allowed opacity-60",
     className,
@@ -259,7 +259,7 @@ export function PhoneInput({
                         onClick={() => handleCountrySelect(country)}
                         className={cn(
                           "flex h-9 w-full items-center gap-2.5 rounded-lg px-3 text-left text-[13px] text-[#0F172A] transition-colors hover:bg-[#F8FAFC]",
-                          isSelected && "bg-[#F1F5F9] font-medium text-[#2563EB]",
+                          isSelected && "bg-[#F1F5F9] font-medium text-brand-600",
                         )}
                       >
                         <span className="text-[15px] leading-none">{country.flag}</span>

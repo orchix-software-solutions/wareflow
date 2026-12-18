@@ -1,6 +1,6 @@
 import type { FastifyInstance } from "fastify";
 import { asyncHandler } from "@/core";
-import { authenticate } from "@/infra";
+import { authenticate, requirePermission } from "@/infra";
 import { getBrandingController, updateBrandingController } from "./branding.controller";
 
 export async function brandingRoutes(fastify: FastifyInstance): Promise<void> {
@@ -18,7 +18,7 @@ export async function brandingRoutes(fastify: FastifyInstance): Promise<void> {
   fastify.put(
     "/api/settings/branding",
     {
-      preHandler: [authenticate],
+      preHandler: [authenticate, requirePermission("settings.edit")],
       schema: {
         tags: ["Settings"],
         summary: "Upload or replace one or more branding assets (logoLight, logoDark, favicon)",

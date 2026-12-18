@@ -6,6 +6,9 @@ export interface JwtPayload {
   username: string;
   email: string;
   role: string;
+  orgId: string;
+  /** Issued-at (seconds), set by jsonwebtoken. */
+  iat?: number;
 }
 
 /** Signs a JWT access token for the given payload using the configured secret and expiry. */

@@ -7,12 +7,12 @@ import { Search, Package, Archive, TrendingUp, Clock, X, ArrowRight } from "luci
 import { HeaderBtn } from "./header-btn";
 import { cn } from "@/lib/utils";
 
-const RECENT = ["Stock Overview", "Purchase Orders", "Sales Reports", "Low Stock"];
+const RECENT = ["Stock Overview", "Purchase Orders", "Suppliers", "Low Stock"];
 
 const SUGGESTIONS = [
-  { group: "Products", icon: Package, items: ["All Products", "Categories", "Price Lists"] },
+  { group: "Products", icon: Package, items: ["Raw Materials", "Finished Goods", "Consumables"] },
   { group: "Inventory", icon: Archive, items: ["Stock Movements", "Cycle Counts", "Low Stock"] },
-  { group: "Sales", icon: TrendingUp, items: ["Sales Orders", "Invoices", "Customers"] },
+  { group: "Sales", icon: TrendingUp, items: ["Sales Orders", "Quotations", "Customers"] },
 ];
 
 export function HeaderSearch() {

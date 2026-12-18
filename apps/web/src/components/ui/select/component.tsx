@@ -37,7 +37,7 @@ export function Select({
           aria-invalid={!!error}
           aria-describedby={errorId ?? hintId}
           className={cn(
-            "group flex h-11 w-full items-center justify-between rounded-[10px] border border-[#E2E8F0] bg-white px-3.5 text-[14px] text-[#0F172A] transition-all duration-150 hover:border-[#CBD5E1] focus:border-[#2563EB] focus:outline-none focus:ring-[3px] focus:ring-[rgba(37,99,235,0.12)] disabled:cursor-not-allowed disabled:bg-[#F8FAFC] disabled:opacity-60 data-[placeholder]:text-[#94A3B8]",
+            "group flex h-11 w-full items-center justify-between gap-2 whitespace-nowrap rounded-[10px] border border-[#E2E8F0] bg-white px-3.5 text-[14px] text-[#0F172A] transition-all duration-150 hover:border-[#CBD5E1] focus:border-brand-600 focus:outline-none focus:ring-[3px] focus:ring-[var(--brand-ring)] disabled:cursor-not-allowed disabled:bg-[#F8FAFC] disabled:opacity-60 data-[placeholder]:text-[#94A3B8]",
             error && "border-[#DC3545] focus:border-[#DC3545] focus:ring-[rgba(220,53,69,0.1)]",
             className,
           )}
@@ -59,11 +59,11 @@ export function Select({
                   key={option.value}
                   value={option.value}
                   disabled={option.disabled}
-                  className="relative flex h-10 cursor-pointer select-none items-center rounded-lg px-3.5 pr-9 text-[14px] text-[#0F172A] outline-none hover:bg-[#F8FAFC] focus:bg-[#F8FAFC] data-[state=checked]:bg-[#F1F5F9] data-[state=checked]:text-[#2563EB] data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
+                  className="relative flex h-10 cursor-pointer select-none items-center rounded-lg px-3.5 pr-9 text-[14px] text-[#0F172A] outline-none hover:bg-[#F8FAFC] focus:bg-[#F8FAFC] data-[state=checked]:bg-[#F1F5F9] data-[state=checked]:text-brand-600 data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
                 >
                   <SelectPrimitive.ItemText>{option.label}</SelectPrimitive.ItemText>
                   <SelectPrimitive.ItemIndicator className="absolute right-3">
-                    <Check className="h-4 w-4 text-[#2563EB]" />
+                    <Check className="h-4 w-4 text-brand-600" />
                   </SelectPrimitive.ItemIndicator>
                 </SelectPrimitive.Item>
               ))}

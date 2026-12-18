@@ -17,6 +17,7 @@ import { useCallback, useRef } from "react";
 import { cn } from "@/lib/utils";
 import { useSidebarStore } from "@/store/use-sidebar-store";
 import { SIDEBAR_CONFIG } from "@/config/nav";
+import { useVisibleNav } from "@/hooks/use-can";
 import { SidebarNavItem } from "./sidebar-nav-item";
 import { SidebarUserProfile } from "./sidebar-user-profile";
 import { Logo } from "./logo";
@@ -41,7 +42,7 @@ export function MobileNav({ config = SIDEBAR_CONFIG }: MobileNavProps) {
   const dragControls = useDragControls();
   const sheetRef = useRef<HTMLDivElement>(null);
 
-  const sheetGroups = config.groups.filter((group) => group.items.length > 0);
+  const sheetGroups = useVisibleNav(config).groups;
 
   const handleCloseSheet = useCallback(() => {
     setMobileSheetOpen(false);

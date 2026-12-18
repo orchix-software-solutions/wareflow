@@ -4,10 +4,12 @@ import * as authService from "./auth.service";
 import {
   forgotPasswordSchema,
   loginSchema,
+  registerSchema,
   resetPasswordSchema,
   verifyOtpSchema,
   type ForgotPasswordInput,
   type LoginInput,
+  type RegisterInput,
   type ResetPasswordInput,
   type VerifyOtpInput,
 } from "./auth.validator";
@@ -64,4 +66,20 @@ export async function logoutController(
   await authService.logout();
 
   reply.status(HTTP_STATUS.OK).send(ApiResponse.ok(null, "Logged out successfully"));
+}
+
+export async function registerController(
+  request: FastifyRequest,
+  reply: FastifyReply,
+): Promise<void> {
+  validateRequest(request, { body: registerSchema });
+  const result = await authService.register(request.body as RegisterInput, request.log);
+
+  reply.status(HTTP_STATUS.CREATED).send(ApiResponse.ok(result, "Registration successful"));
+}
+
+export async function meController(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+  const result = await authService.getCurrentUser(request.user!.sub);
+
+  reply.status(HTTP_STATUS.OK).send(ApiResponse.ok(result));
 }

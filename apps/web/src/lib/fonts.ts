@@ -1,8 +1,8 @@
-import { Bricolage_Grotesque } from "next/font/google";
+import { Poppins } from "next/font/google";
 
-export const bricolage = Bricolage_Grotesque({
+export const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-bricolage",
+  variable: "--font-poppins",
   display: "swap",
 });

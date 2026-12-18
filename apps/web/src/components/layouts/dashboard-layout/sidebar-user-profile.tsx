@@ -41,6 +41,7 @@ export function SidebarUserProfile({ isCollapsed = false, className }: SidebarUs
     ? `${displayUser.firstName} ${displayUser.lastName}`.trim()
     : FALLBACK_USER_NAME;
   const USER_EMAIL = displayUser?.email ?? FALLBACK_USER_EMAIL;
+  const ORG_NAME = displayUser?.organization?.name;
 
   const handleSignOut = () => {
     startSignOutTransition(async () => {
@@ -80,7 +81,7 @@ export function SidebarUserProfile({ isCollapsed = false, className }: SidebarUs
     return (
       <div className={cn("border-t border-sidebar-border p-2", className)}>
         <div className="flex flex-col items-center gap-2">
-          <Tooltip content={USER_NAME} side="right">
+          <Tooltip content={ORG_NAME ? `${USER_NAME} · ${ORG_NAME}` : USER_NAME} side="right">
             <div
               className="flex h-9 w-9 items-center justify-center rounded-full bg-sidebar-accent-dark text-xs font-semibold text-white"
               aria-hidden="true"
@@ -115,6 +116,9 @@ export function SidebarUserProfile({ isCollapsed = false, className }: SidebarUs
         <div className="min-w-0 flex-1">
           <p className="truncate text-[14px] font-medium text-sidebar-text">{USER_NAME}</p>
           <p className="truncate text-[12px] text-sidebar-text-muted">{USER_EMAIL}</p>
+          {ORG_NAME && (
+            <p className="truncate text-[11px] font-medium text-sidebar-text-muted">{ORG_NAME}</p>
+          )}
         </div>
         <button
           onClick={() => setConfirmOpen(true)}

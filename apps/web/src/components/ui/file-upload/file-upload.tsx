@@ -84,7 +84,7 @@ export function FileUpload({
     if (!disabled) inputRef.current?.click();
   };
 
-  const borderColor = shownError ? "#DC3545" : isDragging ? "#2563EB" : "#E2E8F0";
+  const borderColor = shownError ? "#DC3545" : isDragging ? "var(--brand-600)" : "#E2E8F0";
   const background = shownError ? "#FDF2F3" : isDragging ? "#F1F5F9" : "#F8FAFC";
 
   return (
@@ -150,7 +150,7 @@ export function FileUpload({
                     type="button"
                     onClick={handleRemove}
                     aria-label="Remove file"
-                    className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#0F172A] text-white shadow-sm transition-colors hover:bg-[#2563EB]"
+                    className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#0F172A] text-white shadow-sm transition-colors hover:bg-brand-600"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -174,7 +174,7 @@ export function FileUpload({
             >
               <ImagePlus className="h-8 w-8" style={{ color: "#94A3B8" }} />
               <p className="text-[14px] text-[#64748B]">Drag &amp; drop an image here</p>
-              <p className="text-[13px] text-[#2563EB] underline-offset-2 hover:underline">
+              <p className="text-[13px] text-brand-600 underline-offset-2 hover:underline">
                 or click to browse
               </p>
               <p className="text-[12px]" style={{ color: "#94A3B8" }}>

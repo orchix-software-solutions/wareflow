@@ -297,11 +297,11 @@ export function DynamicDropdown({
                 "flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 text-left text-[13px] text-[#0F172A] transition-colors hover:bg-[#F8FAFC]",
                 rowHeightClass,
                 isActive && "bg-[#F8FAFC]",
-                isSelected && "bg-[#F1F5F9] text-[#2563EB] font-medium",
+                isSelected && "bg-[#F1F5F9] text-brand-600 font-medium",
               )}
             >
               <span className="flex-1 truncate">{option.label}</span>
-              {isSelected && <Check className="h-3.5 w-3.5 shrink-0 text-[#2563EB]" />}
+              {isSelected && <Check className="h-3.5 w-3.5 shrink-0 text-brand-600" />}
             </button>
           );
         })}
@@ -313,7 +313,7 @@ export function DynamicDropdown({
             onClick={() => void handleCreate()}
             onMouseEnter={() => setActiveIndex(uniqueOptions.length)}
             className={cn(
-              "flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 text-left text-[13px] font-medium text-[#2563EB] transition-colors hover:bg-[#F8FAFC] disabled:pointer-events-none disabled:opacity-60",
+              "flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 text-left text-[13px] font-medium text-brand-600 transition-colors hover:bg-[#F8FAFC] disabled:pointer-events-none disabled:opacity-60",
               rowHeightClass,
               activeIndex === options.length && "bg-[#F8FAFC]",
             )}
@@ -351,8 +351,8 @@ export function DynamicDropdown({
         onClick={handleOpen}
         onKeyDown={handleTriggerKeyDown}
         className={cn(
-          "flex h-11 w-full items-center justify-between rounded-[10px] border border-[#E2E8F0] bg-white px-3.5 text-[14px] text-[#0F172A] transition-all duration-150 hover:border-[#CBD5E1] focus:outline-none focus:ring-[3px] focus:ring-[rgba(37,99,235,0.12)] disabled:cursor-not-allowed disabled:bg-[#F8FAFC] disabled:opacity-60",
-          open ? "border-[#2563EB] ring-[3px] ring-[rgba(37,99,235,0.12)]" : "",
+          "flex h-11 w-full items-center justify-between rounded-[10px] border border-[#E2E8F0] bg-white px-3.5 text-[14px] text-[#0F172A] transition-all duration-150 hover:border-[#CBD5E1] focus:outline-none focus:ring-[3px] focus:ring-[var(--brand-ring)] disabled:cursor-not-allowed disabled:bg-[#F8FAFC] disabled:opacity-60",
+          open ? "border-brand-600 ring-[3px] ring-[var(--brand-ring)]" : "",
           error && !open
             ? "border-[#DC3545] focus:border-[#DC3545] focus:ring-[rgba(220,53,69,0.1)]"
             : "",

@@ -2,6 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Default CSS variable values (Ocean Blue). The ThemeProvider overwrites these
+   at runtime based on saved settings, so the palette applies instantly without
+   a flash of the wrong color. */
+:root {
+  --brand-50: #eef3fb;
+  --brand-100: #d9e5f5;
+  --brand-200: #accce8;
+  --brand-300: #78aedb;
+  --brand-400: #4588cb;
+  --brand-500: #2568b8;
+  --brand-600: #1a4a8f;
+  --brand-700: #112e66;
+  --brand-800: #0a1e46;
+  --brand-900: #081632;
+  --brand-950: #040d1f;
+
+  --sidebar-bg: #081632;
+  --sidebar-hover: #0d1e42;
+  --sidebar-active: #1a2f55;
+  --sidebar-border: #1a2b4a;
+  --sidebar-accent: #1a4a8f;
+  --sidebar-accent-dark: #112e66;
+  --brand-ring: rgba(37, 104, 184, 0.15);
+}
+
 @layer base {
   * {
     border-color: theme("colors.sidebar.border");
@@ -75,4 +100,40 @@
   .custom-scrollbar::-webkit-scrollbar-corner {
     background: transparent;
   }
+}
+
+/* Product tour (driver.js) in WareFlow colours */
+.driver-popover.wareflow-tour,
+.driver-popover.wareflow-tour * {
+  font-family: inherit;
+}
+.driver-popover.wareflow-tour {
+  border-radius: 12px;
+  padding: 18px;
+  max-width: 320px;
+}
+.wareflow-tour .driver-popover-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+.wareflow-tour .driver-popover-description {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #475569;
+}
+.wareflow-tour .driver-popover-footer button {
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  text-shadow: none;
+}
+.driver-popover.wareflow-tour .driver-popover-footer button.driver-popover-next-btn {
+  background: var(--brand-600);
+  border-color: var(--brand-600);
+  color: #fff;
+}
+.driver-popover.wareflow-tour .driver-popover-footer button.driver-popover-next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }

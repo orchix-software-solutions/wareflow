@@ -26,17 +26,17 @@ const DEFAULT_PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
 
 function PageSizeSelect({ pagination }: { pagination: DataTablePagination }) {
   const options = (pagination.pageSizeOptions ?? DEFAULT_PAGE_SIZE_OPTIONS).map((n) => ({
-    label: `${n} / page`,
+    label: String(n),
     value: String(n),
   }));
   return (
-    <div className="flex items-center gap-2">
-      <span className="text-[13px] text-[#64748B]">Rows per page</span>
+    <div className="flex items-center gap-1.5">
+      <span className="text-[12px] text-[#94A3B8]">Show</span>
       <Select
         options={options}
         value={String(pagination.limit)}
         onValueChange={(v) => pagination.onLimitChange(Number(v))}
-        className="h-8 w-[104px] text-[13px]"
+        className="h-auto min-h-7 w-auto min-w-14 py-1 text-[12px]"
       />
     </div>
   );
@@ -152,50 +152,50 @@ export function DataTable<T>({
   const visibleActions = (row: T) => actions?.filter((a) => !a.show || a.show(row)) ?? [];
 
   const paginationBlock = pagination && data.length > 0 && (
-    <div className="flex flex-col gap-3 border-t border-[#F1F5F9] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-        <p className="text-[13px] text-[#64748B]">
-          Showing {paginationInfo!.start}-{paginationInfo!.end} of {paginationInfo!.total} results
-        </p>
+    <div className="flex items-center justify-between border-t border-[#F1F5F9] px-4 py-3">
+      <p className="text-[13px] text-[#64748B]">
+        Showing {paginationInfo!.start}–{paginationInfo!.end} of {paginationInfo!.total}
+      </p>
+      <div className="flex items-center gap-3">
         <PageSizeSelect pagination={pagination} />
-      </div>
-      <div className="flex items-center gap-1">
-        <button
-          disabled={pagination.page <= 1}
-          onClick={() => pagination.onPageChange(pagination.page - 1)}
-          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#64748B] transition-colors hover:bg-[#F8FAFC] disabled:opacity-40"
-          aria-label="Previous page"
-        >
-          <ChevronLeft className="h-4 w-4" />
-        </button>
-        {pageNumbers.map((p, i) =>
-          p === "ellipsis" ? (
-            <span key={`e${i}`} className="px-1 text-[13px] text-[#94A3B8]">
-              ...
-            </span>
-          ) : (
-            <button
-              key={p}
-              onClick={() => pagination.onPageChange(p)}
-              className={cn(
-                "flex h-8 min-w-8 items-center justify-center rounded-lg px-2 text-[13px] font-medium transition-colors",
-                p === pagination.page
-                  ? "bg-[#F1F5F9] text-[#2563EB]"
-                  : "text-[#64748B] hover:bg-[#F8FAFC]",
-              )}
-            >
-              {p}
-            </button>
-          ),
-        )}
-        <button
-          disabled={pagination.page >= totalPages}
-          onClick={() => pagination.onPageChange(pagination.page + 1)}
-          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#64748B] transition-colors hover:bg-[#F8FAFC] disabled:opacity-40"
-          aria-label="Next page"
-        >
-          <ChevronRight className="h-4 w-4" />
-        </button>
+        <div className="flex items-center gap-0.5">
+          <button
+            disabled={pagination.page <= 1}
+            onClick={() => pagination.onPageChange(pagination.page - 1)}
+            className="flex h-7 w-7 items-center justify-center rounded-lg text-[#64748B] transition-colors hover:bg-[#F8FAFC] disabled:opacity-40"
+            aria-label="Previous page"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+          {pageNumbers.map((p, i) =>
+            p === "ellipsis" ? (
+              <span key={`e${i}`} className="px-1 text-[13px] text-[#94A3B8]">
+                ...
+              </span>
+            ) : (
+              <button
+                key={p}
+                onClick={() => pagination.onPageChange(p)}
+                className={cn(
+                  "flex h-7 min-w-7 items-center justify-center rounded-lg px-1.5 text-[12px] font-medium transition-colors",
+                  p === pagination.page
+                    ? "bg-brand-50 text-brand-600"
+                    : "text-[#64748B] hover:bg-[#F8FAFC]",
+                )}
+              >
+                {p}
+              </button>
+            ),
+          )}
+          <button
+            disabled={pagination.page >= totalPages}
+            onClick={() => pagination.onPageChange(pagination.page + 1)}
+            className="flex h-7 w-7 items-center justify-center rounded-lg text-[#64748B] transition-colors hover:bg-[#F8FAFC] disabled:opacity-40"
+            aria-label="Next page"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -237,12 +237,12 @@ export function DataTable<T>({
           >
             <div className="flex items-center justify-between rounded-lg border border-[#F1F5F9] bg-[#F8FAFC] px-4 py-2.5">
               <span className="flex items-center gap-2 text-[13px] text-[#0F172A]">
-                <CalendarDays className="h-3.5 w-3.5 text-[#2563EB]" />
+                <CalendarDays className="h-3.5 w-3.5 text-brand-600" />
                 Showing results from {fmtDateRangeBar(dateRange.value.from, dateRange.value.to)}
               </span>
               <button
                 onClick={dateRange.onReset}
-                className="flex h-6 w-6 items-center justify-center rounded text-[#64748B] transition-colors hover:text-[#2563EB]"
+                className="flex h-6 w-6 items-center justify-center rounded text-[#64748B] transition-colors hover:text-brand-600"
                 aria-label="Clear date range"
               >
                 <X className="h-3.5 w-3.5" />
@@ -271,7 +271,7 @@ export function DataTable<T>({
                   {filter.label}
                   <button
                     onClick={filter.onRemove}
-                    className="flex h-4 w-4 items-center justify-center rounded-full text-[#64748B] transition-colors hover:bg-[#E2E8F0] hover:text-[#2563EB]"
+                    className="flex h-4 w-4 items-center justify-center rounded-full text-[#64748B] transition-colors hover:bg-[#E2E8F0] hover:text-brand-600"
                     aria-label={`Remove ${filter.label} filter`}
                   >
                     <X className="h-3 w-3" />
@@ -430,18 +430,17 @@ export function DataTable<T>({
           />
           {pagination && data.length > 0 && (
             <div className="rounded-xl border border-[#F1F5F9] bg-white px-4 py-3">
-              <p className="text-[13px] text-[#64748B]">
-                Showing {paginationInfo!.start}-{paginationInfo!.end} of {paginationInfo!.total}{" "}
-                results
-              </p>
-              <div className="mt-2">
+              <div className="flex items-center justify-between">
+                <p className="text-[13px] text-[#64748B]">
+                  Showing {paginationInfo!.start}–{paginationInfo!.end} of {paginationInfo!.total}
+                </p>
                 <PageSizeSelect pagination={pagination} />
               </div>
-              <div className="mt-2 flex items-center gap-1">
+              <div className="mt-2 flex items-center gap-0.5">
                 <button
                   disabled={pagination.page <= 1}
                   onClick={() => pagination.onPageChange(pagination.page - 1)}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-[#64748B] transition-colors hover:bg-[#F8FAFC] disabled:opacity-40"
+                  className="flex h-7 w-7 items-center justify-center rounded-lg text-[#64748B] transition-colors hover:bg-[#F8FAFC] disabled:opacity-40"
                   aria-label="Previous page"
                 >
                   <ChevronLeft className="h-4 w-4" />
@@ -456,9 +455,9 @@ export function DataTable<T>({
                       key={p}
                       onClick={() => pagination.onPageChange(p)}
                       className={cn(
-                        "flex h-8 min-w-8 items-center justify-center rounded-lg px-2 text-[13px] font-medium transition-colors",
+                        "flex h-7 min-w-7 items-center justify-center rounded-lg px-1.5 text-[12px] font-medium transition-colors",
                         p === pagination.page
-                          ? "bg-[#F1F5F9] text-[#2563EB]"
+                          ? "bg-brand-50 text-brand-600"
                           : "text-[#64748B] hover:bg-[#F8FAFC]",
                       )}
                     >
@@ -469,7 +468,7 @@ export function DataTable<T>({
                 <button
                   disabled={pagination.page >= totalPages}
                   onClick={() => pagination.onPageChange(pagination.page + 1)}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-[#64748B] transition-colors hover:bg-[#F8FAFC] disabled:opacity-40"
+                  className="flex h-7 w-7 items-center justify-center rounded-lg text-[#64748B] transition-colors hover:bg-[#F8FAFC] disabled:opacity-40"
                   aria-label="Next page"
                 >
                   <ChevronRight className="h-4 w-4" />
@@ -486,9 +485,9 @@ export function DataTable<T>({
 function SortIcon({ active, order }: { active: boolean; order: "asc" | "desc" }) {
   if (!active) return <ArrowUpDown className="h-3 w-3 text-[#94A3B8]" />;
   return order === "asc" ? (
-    <ArrowUp className="h-3 w-3 text-[#2563EB]" />
+    <ArrowUp className="h-3 w-3 text-brand-600" />
   ) : (
-    <ArrowDown className="h-3 w-3 text-[#2563EB]" />
+    <ArrowDown className="h-3 w-3 text-brand-600" />
   );
 }
 

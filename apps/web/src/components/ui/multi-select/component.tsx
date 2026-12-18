@@ -87,7 +87,7 @@ export function MultiSelect({
   };
 
   return (
-    <div className="w-full" ref={containerRef}>
+    <div className="relative w-full" ref={containerRef}>
       {label && (
         <label className="mb-1.5 block text-[13px] font-medium text-[#0F172A]">
           {label}
@@ -109,7 +109,7 @@ export function MultiSelect({
         }}
         onKeyDown={handleKeyDown}
         className={cn(
-          "relative flex min-h-[44px] w-full cursor-pointer flex-wrap items-center gap-1.5 rounded-[10px] border border-[#E2E8F0] bg-white px-3 py-2 text-[14px] transition-all duration-150 hover:border-[#CBD5E1] focus-within:border-[#2563EB] focus-within:ring-[3px] focus-within:ring-[rgba(37,99,235,0.12)]",
+          "relative flex min-h-[44px] w-full cursor-pointer flex-wrap items-center gap-1.5 rounded-[10px] border border-[#E2E8F0] bg-white px-3 py-2 text-[14px] transition-all duration-150 hover:border-[#CBD5E1] focus-within:border-brand-600 focus-within:ring-[3px] focus-within:ring-[var(--brand-ring)]",
           error &&
             "border-[#DC3545] focus-within:border-[#DC3545] focus-within:ring-[rgba(220,53,69,0.1)]",
           disabled && "cursor-not-allowed bg-[#F8FAFC] opacity-60",
@@ -127,7 +127,7 @@ export function MultiSelect({
                 e.stopPropagation();
                 removeTag(v);
               }}
-              className="text-[#64748B] transition-colors hover:text-[#2563EB]"
+              className="text-[#64748B] transition-colors hover:text-brand-600"
               aria-label={`Remove ${selectedLabels.get(v) ?? v}`}
             >
               <X className="h-3.5 w-3.5" />
@@ -191,7 +191,7 @@ export function MultiSelect({
                     <span
                       className={cn(
                         "flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded border transition-colors",
-                        isSelected ? "border-[#2563EB] bg-[#2563EB]" : "border-[#CBD5E1] bg-white",
+                        isSelected ? "border-brand-600 bg-brand-600" : "border-[#CBD5E1] bg-white",
                       )}
                     >
                       {isSelected && <Check className="h-3 w-3 text-white" />}

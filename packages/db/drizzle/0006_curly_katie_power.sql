@@ -1,0 +1,2 @@
+ALTER TABLE "general_settings" ADD COLUMN "meta_title_template" text DEFAULT '%PAGE_TITLE% | WareFlow' NOT NULL;--> statement-breakpoint
+ALTER TABLE "general_settings" ADD COLUMN "default_meta_description" text DEFAULT 'WareFlow is an enterprise warehouse and inventory platform for managing products, purchases, sales, and reports.' NOT NULL;

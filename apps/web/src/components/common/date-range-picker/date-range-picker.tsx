@@ -285,7 +285,7 @@ function CalendarMonth({
                 className={cn(
                   "w-7 h-7 text-[12px] text-center cursor-pointer rounded-full transition-colors flex items-center justify-center shrink-0",
                   from || to
-                    ? "bg-[#2563EB] text-white"
+                    ? "bg-brand-600 text-white"
                     : inRange
                       ? "bg-[#F1F5F9] text-[#0F172A]"
                       : "hover:bg-[#F8FAFC] text-[#0F172A]",
@@ -444,7 +444,7 @@ export function DateRangePicker({
       className={cn(
         "h-11 rounded-[10px] flex items-center border font-semibold transition-colors overflow-hidden",
         hasRange
-          ? "bg-[#F1F5F9] border-[#CBD5E1] text-[#2563EB]"
+          ? "bg-brand-50 border-[#CBD5E1] text-brand-600"
           : "bg-white border-[#E2E8F0] text-[#64748B] hover:bg-[#F8FAFC] hover:border-[#CBD5E1]",
         className,
       )}
@@ -491,7 +491,7 @@ export function DateRangePicker({
             className={cn(
               "h-7 px-3 rounded-[8px] text-[11px] uppercase font-medium tracking-[0.05em] border cursor-pointer transition-colors",
               activePreset === p.key
-                ? "bg-[#2563EB] text-white border-[#2563EB]"
+                ? "bg-brand-600 text-white border-brand-600"
                 : "bg-white border-[#E2E8F0] text-[#0F172A] hover:bg-[#F8FAFC]",
             )}
           >
@@ -708,7 +708,7 @@ export function DateRangePicker({
                             className={cn(
                               "h-8 px-2 rounded-[8px] text-[11px] uppercase font-medium tracking-[0.04em] border cursor-pointer transition-colors",
                               activePreset === p.key
-                                ? "bg-[#2563EB] text-white border-[#2563EB]"
+                                ? "bg-brand-600 text-white border-brand-600"
                                 : "bg-white border-[#E2E8F0] text-[#0F172A] hover:bg-[#F8FAFC]",
                             )}
                           >

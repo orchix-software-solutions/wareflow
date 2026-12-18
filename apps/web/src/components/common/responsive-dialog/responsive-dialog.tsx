@@ -211,7 +211,7 @@ function DesktopDialog({
               <div className="flex shrink-0 items-center gap-1">
                 <button
                   onClick={() => setIsFullscreen((f) => !f)}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg text-[#64748B] transition-colors duration-150 hover:text-[#2563EB]"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg text-[#64748B] transition-colors duration-150 hover:text-brand-600"
                   aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
                 >
                   {isFullscreen ? (
@@ -222,7 +222,7 @@ function DesktopDialog({
                 </button>
                 <button
                   onClick={() => onOpenChange(false)}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg text-[#64748B] transition-colors duration-150 hover:text-[#2563EB]"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg text-[#64748B] transition-colors duration-150 hover:text-brand-600"
                   aria-label="Close dialog"
                 >
                   <X className="h-[18px] w-[18px]" />

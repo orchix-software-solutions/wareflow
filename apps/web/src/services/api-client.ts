@@ -45,9 +45,11 @@ function toApiError(error: unknown): ApiError {
 
 function unwrap<T>(payload: unknown): T {
   if (payload && typeof payload === "object" && "data" in payload) {
-    const body = payload as { data: unknown; meta?: unknown };
+    const body = payload as { data: unknown; meta?: unknown; summary?: unknown };
     if (body.meta) {
-      return { data: body.data, meta: body.meta } as T;
+      const result: Record<string, unknown> = { data: body.data, meta: body.meta };
+      if ("summary" in body) result.summary = body.summary;
+      return result as T;
     }
     return body.data as T;
   }
@@ -91,6 +93,15 @@ class ApiClient {
     }
   }
 
+  async put<T>(endpoint: string, body?: unknown): Promise<T> {
+    try {
+      const response = await this.instance.put(endpoint, body);
+      return unwrap<T>(response.data);
+    } catch (error) {
+      throw toApiError(error);
+    }
+  }
+
   async patch<T>(endpoint: string, body?: unknown): Promise<T> {
     try {
       const response = await this.instance.patch(endpoint, body);
@@ -103,6 +114,48 @@ class ApiClient {
   async delete<T>(endpoint: string): Promise<T> {
     try {
       const response = await this.instance.delete(endpoint);
+      return unwrap<T>(response.data);
+    } catch (error) {
+      throw toApiError(error);
+    }
+  }
+
+  /** Raw binary GET (e.g. a PDF download) — bypasses the {data,meta} JSON unwrap. */
+  async getBlob(endpoint: string): Promise<Blob> {
+    try {
+      const response = await this.instance.get(endpoint, { responseType: "blob" });
+      return response.data as Blob;
+    } catch (error) {
+      throw toApiError(error);
+    }
+  }
+
+  /** Raw text GET (e.g. print-friendly HTML) — bypasses the {data,meta} JSON unwrap. */
+  async getText(endpoint: string): Promise<string> {
+    try {
+      const response = await this.instance.get(endpoint, { responseType: "text" });
+      return response.data as string;
+    } catch (error) {
+      throw toApiError(error);
+    }
+  }
+
+  async postForm<T>(endpoint: string, formData: FormData): Promise<T> {
+    try {
+      const response = await this.instance.post(endpoint, formData, {
+        headers: { "Content-Type": null },
+      });
+      return unwrap<T>(response.data);
+    } catch (error) {
+      throw toApiError(error);
+    }
+  }
+
+  async patchForm<T>(endpoint: string, formData: FormData): Promise<T> {
+    try {
+      const response = await this.instance.patch(endpoint, formData, {
+        headers: { "Content-Type": null },
+      });
       return unwrap<T>(response.data);
     } catch (error) {
       throw toApiError(error);

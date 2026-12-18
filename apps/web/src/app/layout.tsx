@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { bricolage } from "@/lib/fonts";
+import { poppins } from "@/lib/fonts";
 import { Providers } from "@/providers/providers";
 import "@/app/globals.css";
 
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={bricolage.variable}>
+    <html lang="en" className={poppins.variable}>
       <body className="font-sans antialiased" suppressHydrationWarning>
         <Providers>{children}</Providers>
       </body>

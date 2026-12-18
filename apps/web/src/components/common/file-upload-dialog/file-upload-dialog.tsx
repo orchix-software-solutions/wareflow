@@ -73,8 +73,8 @@ function FileIcon({ file }: { file: File }) {
   const type = file.type;
   if (type.startsWith("image/"))
     return (
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[rgba(37,99,235,0.08)]">
-        <Image className="h-4 w-4 text-[#2563EB]" />
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50">
+        <Image className="h-4 w-4 text-brand-600" />
       </div>
     );
   if (type.startsWith("video/"))
@@ -246,7 +246,7 @@ export function FileUploadDialog({
           className={cn(
             "flex cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed px-6 py-10 transition-colors duration-150",
             isDragging
-              ? "border-[#2563EB] bg-[rgba(37,99,235,0.04)]"
+              ? "border-brand-600 bg-brand-50/40"
               : "border-[#E2E8F0] bg-[#FFFFFF] hover:border-[#CBD5E1] hover:bg-[#F8FAFC]",
           )}
         >
@@ -258,7 +258,7 @@ export function FileUploadDialog({
               isDragging ? "bg-[rgba(37,99,235,0.10)]" : "bg-[#F1F5F9]",
             )}
           >
-            <Upload className={cn("h-5 w-5", isDragging ? "text-[#2563EB]" : "text-[#2563EB]")} />
+            <Upload className={cn("h-5 w-5", isDragging ? "text-brand-600" : "text-brand-600")} />
           </motion.div>
 
           <div className="text-center">
@@ -266,7 +266,7 @@ export function FileUploadDialog({
               {isDragging ? "Drop files here" : "Drag & drop files here"}
             </p>
             <p className="mt-0.5 text-[13px] text-[#64748B]">
-              or <span className="font-medium text-[#2563EB]">click to browse</span>
+              or <span className="font-medium text-brand-600">click to browse</span>
             </p>
           </div>
 

@@ -23,7 +23,7 @@ function FilterOptionRow({ option, type, checked, onToggle }: FilterOptionRowPro
       onClick={onToggle}
       className={cn(
         "flex h-10 w-full items-center gap-3 rounded-lg px-3 transition-colors duration-100",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(37,99,235,0.25)] focus-visible:ring-offset-1",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-ring)] focus-visible:ring-offset-1",
         checked ? "bg-[#F1F5F9]" : "hover:bg-[#F8FAFC]",
       )}
     >
@@ -32,8 +32,8 @@ function FilterOptionRow({ option, type, checked, onToggle }: FilterOptionRowPro
           className={cn(
             "flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[4px] transition-colors duration-100",
             checked
-              ? "border border-[#2563EB] bg-[#2563EB]"
-              : "border-[1.5px] border-[#CBD5E1] bg-white hover:border-[#2563EB]",
+              ? "border border-brand-600 bg-brand-600"
+              : "border-[1.5px] border-[#CBD5E1] bg-white hover:border-brand-600",
           )}
           aria-hidden="true"
         >
@@ -56,7 +56,7 @@ function FilterOptionRow({ option, type, checked, onToggle }: FilterOptionRowPro
         <span
           className={cn(
             "relative flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full transition-colors duration-100",
-            checked ? "border border-[#2563EB]" : "border-[1.5px] border-[#CBD5E1] bg-white",
+            checked ? "border border-brand-600" : "border-[1.5px] border-[#CBD5E1] bg-white",
           )}
           aria-hidden="true"
         >
@@ -68,7 +68,7 @@ function FilterOptionRow({ option, type, checked, onToggle }: FilterOptionRowPro
                 animate={{ scale: 1 }}
                 exit={{ scale: 0 }}
                 transition={{ type: "spring", stiffness: 300, damping: 20, duration: 0.15 }}
-                className="h-2 w-2 rounded-full bg-[#2563EB]"
+                className="h-2 w-2 rounded-full bg-brand-600"
               />
             )}
           </AnimatePresence>
@@ -231,7 +231,7 @@ export function FilterDrawer({
                 type="button"
                 onClick={() => onOpenChange(false)}
                 aria-label="Close filter drawer"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#64748B] transition-colors duration-150 hover:text-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(37,99,235,0.25)] focus-visible:ring-offset-1"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#64748B] transition-colors duration-150 hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-ring)] focus-visible:ring-offset-1"
               >
                 <X className="h-[18px] w-[18px]" />
               </button>
@@ -252,7 +252,7 @@ export function FilterDrawer({
                       </span>
                       {hasSelections && (
                         <span
-                          className="ml-2 inline-block h-1.5 w-1.5 rounded-full bg-[#2563EB]"
+                          className="ml-2 inline-block h-1.5 w-1.5 rounded-full bg-brand-600"
                           aria-hidden="true"
                         />
                       )}

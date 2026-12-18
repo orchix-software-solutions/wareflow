@@ -65,12 +65,12 @@ function UnderlineTabList({
             onClick={() => !tab.disabled && onTabChange(tab.id)}
             onKeyDown={(e) => onKeyDown(e, index)}
             className={cn(
-              "relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap uppercase tracking-[0.05em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[rgba(37,99,235,0.25)] disabled:pointer-events-none disabled:opacity-40",
+              "relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap uppercase tracking-[0.05em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--brand-ring)] disabled:pointer-events-none disabled:opacity-40",
               height,
               px,
               text,
               isActive
-                ? "font-semibold text-[#2563EB]"
+                ? "font-semibold text-brand-600"
                 : "font-medium text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A]",
               fullWidth && "flex-1",
             )}
@@ -80,7 +80,7 @@ function UnderlineTabList({
             {isActive && (
               <motion.div
                 layoutId={indicatorId}
-                className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-[#2563EB]"
+                className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-brand-600"
                 transition={{ type: "spring", stiffness: 400, damping: 30 }}
               />
             )}
@@ -127,7 +127,7 @@ function PillTabList({
             onClick={() => !tab.disabled && onTabChange(tab.id)}
             onKeyDown={(e) => onKeyDown(e, index)}
             className={cn(
-              "relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[8px] uppercase tracking-[0.05em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[rgba(37,99,235,0.25)] disabled:pointer-events-none disabled:opacity-40",
+              "relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[8px] uppercase tracking-[0.05em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--brand-ring)] disabled:pointer-events-none disabled:opacity-40",
               height,
               px,
               text,
@@ -183,7 +183,7 @@ function EnclosedTabList({
             onClick={() => !tab.disabled && onTabChange(tab.id)}
             onKeyDown={(e) => onKeyDown(e, index)}
             className={cn(
-              "relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-t-lg border border-b-0 uppercase tracking-[0.05em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[rgba(37,99,235,0.25)] disabled:pointer-events-none disabled:opacity-40",
+              "relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-t-lg border border-b-0 uppercase tracking-[0.05em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--brand-ring)] disabled:pointer-events-none disabled:opacity-40",
               height,
               px,
               text,

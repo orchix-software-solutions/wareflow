@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 interface StatCardProps {
   label: string;
   value: string;
-  icon: LucideIcon;
+  icon?: LucideIcon;
   trend?: {
     value: string;
     direction: "up" | "down";
@@ -13,18 +13,20 @@ interface StatCardProps {
   className?: string;
 }
 
-/** Compact metric card with icon and optional trend indicator */
+/** Compact metric card with optional icon and optional trend indicator */
 export function StatCard({ label, value, icon: Icon, trend, className }: StatCardProps) {
   return (
-    <div className={cn("rounded-xl border border-slate-200 bg-white p-5 shadow-sm", className)}>
+    <div className={cn("rounded-xl border border-slate-200 bg-white p-5", className)}>
       <div className="flex items-start justify-between">
         <div className="min-w-0">
           <p className="text-[13px] font-medium text-slate-500">{label}</p>
           <p className="mt-2 text-2xl font-bold tracking-tight text-slate-900">{value}</p>
         </div>
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
-          <Icon className="h-5 w-5" />
-        </span>
+        {Icon && (
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
+            <Icon className="h-5 w-5" />
+          </span>
+        )}
       </div>
       {trend && (
         <div className="mt-4 flex items-center gap-1 text-[13px]">

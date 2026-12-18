@@ -6,6 +6,8 @@ export type BrandingResponse = {
   logoLight: BrandingAsset;
   logoDark: BrandingAsset;
   favicon: BrandingAsset;
+  /** Company settings logo (documents); the sidebar falls back to it. Readable by everyone. */
+  companyLogo: BrandingAsset;
 };
 
 /** The three branding asset keys stored in application_assets.key. */

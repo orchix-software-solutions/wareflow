@@ -54,8 +54,8 @@ export function ActiveFilterChips({
               <button
                 onClick={() => onRemoveGroup(groupId)}
                 className={cn(
-                  "flex items-center justify-center text-[#64748B] transition-colors hover:text-[#2563EB]",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(37,99,235,0.25)] focus-visible:ring-offset-1",
+                  "flex items-center justify-center text-[#64748B] transition-colors hover:text-brand-600",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-ring)] focus-visible:ring-offset-1",
                 )}
                 aria-label={`Remove ${groupLabel} filter`}
               >
@@ -69,8 +69,8 @@ export function ActiveFilterChips({
       <button
         onClick={onClearAll}
         className={cn(
-          "text-[13px] uppercase tracking-[0.05em] font-semibold text-[#64748B] transition-colors hover:text-[#2563EB]",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(37,99,235,0.25)] focus-visible:ring-offset-1",
+          "text-[13px] uppercase tracking-[0.05em] font-semibold text-[#64748B] transition-colors hover:text-brand-600",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-ring)] focus-visible:ring-offset-1",
         )}
       >
         Clear All

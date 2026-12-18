@@ -33,7 +33,7 @@ export function Avatar({ name, src, size = "md", className }: AvatarProps) {
           className="aspect-square h-full w-full object-cover"
         />
       )}
-      <AvatarPrimitive.Fallback className="flex h-full w-full items-center justify-center bg-[#2563EB] font-semibold text-white">
+      <AvatarPrimitive.Fallback className="flex h-full w-full items-center justify-center bg-brand-600 font-semibold text-white">
         {initials}
       </AvatarPrimitive.Fallback>
     </AvatarPrimitive.Root>

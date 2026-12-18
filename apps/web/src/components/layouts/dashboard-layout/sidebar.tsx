@@ -5,6 +5,7 @@ import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { SIDEBAR_CONFIG } from "@/config/nav";
 import { useSidebarStore } from "@/store/use-sidebar-store";
 import { Tooltip } from "@/components/ui/tooltip";
+import { useVisibleNav } from "@/hooks/use-can";
 import { SidebarNavItem } from "./sidebar-nav-item";
 import { SidebarUserProfile } from "./sidebar-user-profile";
 import { Logo } from "./logo";
@@ -17,6 +18,7 @@ interface SidebarProps {
 /** Desktop sidebar with collapsible width, grouped navigation, and pinned user profile */
 export function Sidebar({ config = SIDEBAR_CONFIG }: SidebarProps) {
   const { isCollapsed, toggleCollapsed } = useSidebarStore();
+  const visible = useVisibleNav(config);
 
   return (
     <motion.aside
@@ -26,7 +28,7 @@ export function Sidebar({ config = SIDEBAR_CONFIG }: SidebarProps) {
     >
       <div className="flex h-[80px] shrink-0 items-center justify-between border-b border-sidebar-border px-4">
         {!isCollapsed && (
-          <div className="flex flex-1 items-center pl-2">
+          <div data-tour="logo" className="flex flex-1 items-center pl-2">
             <Logo theme="dark" />
           </div>
         )}
@@ -45,8 +47,12 @@ export function Sidebar({ config = SIDEBAR_CONFIG }: SidebarProps) {
         </Tooltip>
       </div>
 
-      <nav className="flex-1 overflow-y-auto px-2 py-4 scrollbar-thin" aria-label="Main navigation">
-        {config.groups.map((group, groupIndex) => (
+      <nav
+        data-tour="nav"
+        className="flex-1 overflow-y-auto px-2 py-4 scrollbar-thin"
+        aria-label="Main navigation"
+      >
+        {visible.groups.map((group, groupIndex) => (
           <div key={groupIndex}>
             {groupIndex > 0 && <hr className="mx-2 my-3 border-sidebar-border" />}
             <ul role="list" className="space-y-0.5">
@@ -58,7 +64,9 @@ export function Sidebar({ config = SIDEBAR_CONFIG }: SidebarProps) {
         ))}
       </nav>
 
-      <SidebarUserProfile isCollapsed={isCollapsed} />
+      <div data-tour="profile">
+        <SidebarUserProfile isCollapsed={isCollapsed} />
+      </div>
     </motion.aside>
   );
 }

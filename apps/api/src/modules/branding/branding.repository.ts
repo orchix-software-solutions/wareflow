@@ -26,7 +26,7 @@ export async function upsertAsset(
     .insert(applicationAssets)
     .values(data)
     .onConflictDoUpdate({
-      target: applicationAssets.key,
+      target: [applicationAssets.organizationId, applicationAssets.key],
       set: {
         objectKey: data.objectKey,
         bucket: data.bucket,

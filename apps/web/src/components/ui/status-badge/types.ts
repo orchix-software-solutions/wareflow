@@ -1,4 +1,4 @@
 export interface StatusBadgeProps {
-  status: "active" | "inactive" | "pending" | "suspended";
+  status: "active" | "inactive" | "pending" | "suspended" | "draft";
   size?: "sm" | "md";
 }

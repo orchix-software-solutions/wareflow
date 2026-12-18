@@ -462,9 +462,9 @@ export function DatePicker({
           className={cn(
             "flex h-11 w-full items-center rounded-[10px] border border-[#E2E8F0] bg-white px-3.5 text-[14px] text-[#0F172A] transition-all duration-150",
             "hover:border-[#CBD5E1]",
-            "focus-visible:border-[#2563EB] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[rgba(37,99,235,0.12)]",
+            "focus-visible:border-brand-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--brand-ring)]",
             "disabled:cursor-not-allowed disabled:bg-[#F8FAFC] disabled:opacity-60",
-            open && "border-[#2563EB] ring-[3px] ring-[rgba(37,99,235,0.12)] outline-none",
+            open && "border-brand-600 ring-[3px] ring-[var(--brand-ring)] outline-none",
             error &&
               "border-[#DC3545] focus-visible:border-[#DC3545] focus-visible:ring-[rgba(220,53,69,0.1)]",
             "pr-[42px] text-left",
@@ -525,7 +525,7 @@ export function DatePicker({
                           className={cn(
                             "rounded-lg py-1.5 text-[12px] font-medium transition-colors hover:bg-[#F8FAFC]",
                             y === viewYear
-                              ? "bg-[#2563EB] text-white hover:bg-[#2563EB]"
+                              ? "bg-brand-600 text-white hover:bg-brand-600"
                               : "text-[#0F172A]",
                             y === today.getFullYear() &&
                               y !== viewYear &&
@@ -556,9 +556,9 @@ export function DatePicker({
                           className={cn(
                             "rounded-lg py-1.5 text-[12px] font-medium transition-colors hover:bg-[#F8FAFC]",
                             idx === viewMonth && viewYear === (selectedDate?.getFullYear() ?? -1)
-                              ? "bg-[#2563EB] text-white hover:bg-[#2563EB]"
+                              ? "bg-brand-600 text-white hover:bg-brand-600"
                               : idx === viewMonth
-                                ? "bg-[#F1F5F9] text-[#2563EB]"
+                                ? "bg-brand-50 text-brand-600"
                                 : "text-[#0F172A]",
                             idx === today.getMonth() &&
                               viewYear === today.getFullYear() &&
@@ -618,11 +618,11 @@ export function DatePicker({
                               aria-current={cell.isToday ? "date" : undefined}
                               className={cn(
                                 "flex h-8 w-8 items-center justify-center rounded-full text-[12px] font-medium transition-colors duration-100 select-none",
-                                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(37,99,235,0.25)]",
+                                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-ring)]",
                                 !cell.isSelected && "text-[#0F172A]",
                                 !cell.isSelected && !cell.isDisabled && "hover:bg-[#F8FAFC]",
                                 cell.isToday && !cell.isSelected && "border border-[#93C5FD]",
-                                cell.isSelected && "bg-[#2563EB] text-white",
+                                cell.isSelected && "bg-brand-600 text-white",
                                 cell.isDisabled && "pointer-events-none opacity-30 text-[#94A3B8]",
                               )}
                             >

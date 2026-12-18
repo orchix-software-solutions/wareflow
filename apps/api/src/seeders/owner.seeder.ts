@@ -31,7 +31,7 @@ export async function seedOwnerRole(): Promise<Role> {
  * Ensures the owner user (from env.OWNER_*) exists and is assigned the
  * given Owner role. Never creates a duplicate.
  */
-export async function seedOwnerUser(ownerRole: Role): Promise<void> {
+export async function seedOwnerUser(ownerRole: Role, organizationId: string): Promise<void> {
   const existing = await findUserByIdentifier(env.OWNER_USERNAME);
   if (existing) {
     return;
@@ -49,5 +49,6 @@ export async function seedOwnerUser(ownerRole: Role): Promise<void> {
     firstName: firstName ?? env.OWNER_NAME,
     lastName,
     role: ownerRole.id,
+    organizationId,
   });
 }

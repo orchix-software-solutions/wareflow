@@ -16,6 +16,9 @@ export interface AuthUser {
   isActive: boolean;
   lastLoginAt: string | null;
   role: AuthRole;
+  /** Absent on sessions persisted before RBAC: treated as unknown until /auth/me refetches. */
+  permissions?: string[];
+  organization?: { id: string; name: string };
   createdAt: string;
   updatedAt: string;
 }
@@ -43,4 +46,12 @@ export interface ResetPasswordPayload {
   identifier: string;
   otp: string;
   newPassword: string;
+}
+
+export interface RegisterPayload {
+  organizationName: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
 }

@@ -15,14 +15,16 @@ interface LogoProps {
  * theme="dark"  → logo for dark backgrounds (white-coloured text)
  *
  * Falls back to the bundled static logo until the branding API resolves
- * (or if no custom logo has been uploaded).
+ * Order: Logo & Favicon upload, then the Company settings logo, then the bundled logo.
  */
 export function Logo({ theme = "light", className }: LogoProps) {
   const { data: branding } = useBranding();
   const mounted = useMounted();
 
   const fallback = theme === "dark" ? "/logo-dark.png" : "/logo-light.png";
-  const remote = theme === "dark" ? branding?.logoDark?.url : branding?.logoLight?.url;
+  const remote =
+    (theme === "dark" ? branding?.logoDark?.url : branding?.logoLight?.url) ??
+    branding?.companyLogo?.url;
   const src = mounted && remote ? remote : fallback;
 
   return (

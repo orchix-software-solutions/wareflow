@@ -1,15 +1,11 @@
-import type { Metadata } from "next";
 import { AuthLayout } from "@/components/layouts/auth-layout";
+import { PageSeo } from "@/components/common/page-seo";
 import { ForgotPasswordForm } from "@/components/auth/forgot-password";
-
-export const metadata: Metadata = {
-  title: "Forgot Password | WareFlow",
-  description: "Reset your WareFlow account password.",
-};
 
 export default function ForgotPasswordPage() {
   return (
     <AuthLayout>
+      <PageSeo title="Forgot Password" description="Reset your WareFlow account password." />
       <ForgotPasswordForm />
     </AuthLayout>
   );

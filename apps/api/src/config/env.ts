@@ -17,6 +17,8 @@ const envSchema = z.object({
   PORT: z.coerce.number().default(3001),
 
   DATABASE_URL: z.string().startsWith("postgres"),
+  /** Owner role used only by db:migrate; falls back to DATABASE_URL. */
+  MIGRATION_DATABASE_URL: z.string().startsWith("postgres").optional(),
   REDIS_URL: z.string().default("redis://localhost:6379"),
 
   ALLOWED_ORIGINS: z.string().default("http://localhost:3000"),
@@ -27,6 +29,8 @@ const envSchema = z.object({
   JWT_EXPIRES_IN: z.string().default("1d"),
 
   ALLOW_DEMO_OTP: booleanFromEnv(false),
+  // Only for local dev/tests where webhook receivers run on localhost.
+  WEBHOOK_ALLOW_PRIVATE: booleanFromEnv(false),
   DEMO_OTP: z.string().default("123456"),
 
   OWNER_NAME: z.string(),
@@ -34,18 +38,17 @@ const envSchema = z.object({
   OWNER_EMAIL: z.string().email(),
   OWNER_PASSWORD: z.string().min(8),
 
-  MINIO_ENDPOINT: z.string().default("localhost"),
-  MINIO_PORT: z.coerce.number().default(9000),
-  MINIO_ACCESS_KEY: z.string().default("wareflow"),
-  MINIO_SECRET_KEY: z.string().default("wareflow123"),
-  MINIO_USE_SSL: booleanFromEnv(false),
-  MINIO_BUCKET: z.string().default("wareflow-assets"),
-  MINIO_PUBLIC_URL: z.string().default("http://localhost:9000"),
+  UPLOAD_DIR: z.string().default("uploads"),
+  PUBLIC_URL: z.string().optional(),
+
+  EVOLUTION_API_URL: z.string().default("http://localhost:8080"),
+  // May be empty in local dev if the Evolution instance has auth disabled.
+  EVOLUTION_API_KEY: z.string().default(""),
 });
 
 export type Env = z.infer<typeof envSchema>;
 
-function validateEnv(): Env {
+function validateEnv(): Env & { PUBLIC_URL: string } {
   const result = envSchema.safeParse(process.env);
 
   if (!result.success) {
@@ -56,7 +59,16 @@ function validateEnv(): Env {
     process.exit(1);
   }
 
-  return result.data;
+  // A fixed OTP lets anyone reset anyone's password: never allow it in production.
+  if (result.data.NODE_ENV === "production" && result.data.ALLOW_DEMO_OTP) {
+    console.error("❌ ALLOW_DEMO_OTP must be false in production");
+    process.exit(1);
+  }
+
+  return {
+    ...result.data,
+    PUBLIC_URL: result.data.PUBLIC_URL ?? `http://localhost:${result.data.PORT}`,
+  };
 }
 
-export const env: Env = validateEnv();
+export const env: Env & { PUBLIC_URL: string } = validateEnv();

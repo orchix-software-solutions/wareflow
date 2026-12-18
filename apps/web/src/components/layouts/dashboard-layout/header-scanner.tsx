@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "framer-motion";
 import { ScanLine, X, Keyboard } from "lucide-react";
@@ -8,6 +9,8 @@ import { HeaderBtn } from "./header-btn";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useMediaQuery } from "@/hooks/use-media-query";
+import { useScanLookup } from "@/hooks/inventory/use-scan";
+import { useBarcodeCamera, type CameraStatus } from "@/hooks/inventory/use-barcode-camera";
 
 interface ScannerContentProps {
   tab: "camera" | "manual";
@@ -15,7 +18,19 @@ interface ScannerContentProps {
   onTabChange: (t: "camera" | "manual") => void;
   onManualChange: (v: string) => void;
   onClose: () => void;
+  onSubmit: (code: string) => void;
+  videoRef: React.RefObject<HTMLVideoElement | null>;
+  cameraStatus: CameraStatus;
+  isLooking: boolean;
+  error: string | null;
 }
+
+const CAMERA_MESSAGES: Partial<Record<CameraStatus, string>> = {
+  starting: "Starting camera…",
+  unsupported:
+    "This browser can't read barcodes from the camera. Use Chrome or Edge, or Manual Entry.",
+  denied: "Camera access was blocked. Allow it in the address bar, or use Manual Entry.",
+};
 
 function ScannerContent({
   tab,
@@ -23,6 +38,11 @@ function ScannerContent({
   onTabChange,
   onManualChange,
   onClose,
+  onSubmit,
+  videoRef,
+  cameraStatus,
+  isLooking,
+  error,
 }: ScannerContentProps) {
   return (
     <>
@@ -76,24 +96,43 @@ function ScannerContent({
                 "bottom-3 left-3 border-b-2 border-l-2",
                 "bottom-3 right-3 border-b-2 border-r-2",
               ].map((cls, i) => (
-                <span key={i} className={`absolute h-6 w-6 rounded-sm border-brand-400 ${cls}`} />
+                <span
+                  key={i}
+                  className={`absolute z-10 h-6 w-6 rounded-sm border-brand-400 ${cls}`}
+                />
               ))}
               <motion.div
-                className="absolute inset-x-6 h-px bg-brand-400 opacity-80"
+                className="absolute inset-x-6 top-1/2 z-10 h-px bg-brand-400 opacity-80"
                 animate={{ y: [-80, 80] }}
                 transition={{ repeat: Infinity, duration: 1.8, ease: "linear" }}
               />
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-center">
-                <ScanLine className="h-10 w-10 text-slate-600" />
-                <p className="text-[12px] text-slate-500">Camera access required</p>
-              </div>
+              <video
+                ref={videoRef}
+                muted
+                playsInline
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              {(CAMERA_MESSAGES[cameraStatus] || isLooking) && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-950/80 px-8 text-center">
+                  <ScanLine className="h-10 w-10 text-slate-500" />
+                  <p className="text-[12px] text-slate-300">
+                    {isLooking ? "Looking up…" : CAMERA_MESSAGES[cameraStatus]}
+                  </p>
+                </div>
+              )}
             </div>
             <p className="text-center text-[12px] text-slate-400">
               Point the camera at a QR code or barcode to scan
             </p>
           </div>
         ) : (
-          <div className="flex flex-col gap-4">
+          <form
+            className="flex flex-col gap-4"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (manual.trim()) onSubmit(manual.trim());
+            }}
+          >
             <Input
               label="Barcode / QR Code"
               placeholder="Enter or paste code here"
@@ -102,11 +141,18 @@ function ScannerContent({
               onChange={(e) => onManualChange(e.target.value)}
               autoFocus
             />
-            <Button size="lg" className="w-full" disabled={!manual.trim()} onClick={onClose}>
+            <Button
+              type="submit"
+              size="lg"
+              className="w-full"
+              disabled={!manual.trim()}
+              isLoading={isLooking}
+            >
               Look Up
             </Button>
-          </div>
+          </form>
         )}
+        {error && <p className="mt-3 text-center text-[13px] font-medium text-red-600">{error}</p>}
       </div>
     </>
   );
@@ -116,20 +162,53 @@ export function HeaderScanner() {
   const [open, setOpen] = useState(false);
   const [manual, setManual] = useState("");
   const [tab, setTab] = useState<"camera" | "manual">("camera");
+  const [error, setError] = useState<string | null>(null);
   const isDesktop = useMediaQuery("(min-width: 1024px)");
+  const router = useRouter();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const lookup = useScanLookup();
 
   const handleClose = () => {
     setOpen(false);
     setManual("");
     setTab("camera");
+    setError(null);
+    lookup.reset();
   };
+
+  const handleSubmit = (code: string) => {
+    setError(null);
+    lookup.mutate(code, {
+      onSuccess: (d) => {
+        handleClose();
+        router.push(`/dashboard/inventory/stock-overview/${d.product.id}`);
+      },
+      onError: (e) =>
+        setError(e.statusCode === 404 ? `No product with barcode or SKU "${code}"` : e.message),
+    });
+  };
+
+  // Camera runs only while the dialog is open on the camera tab and no lookup is in flight/failed.
+  const cameraStatus = useBarcodeCamera(
+    videoRef,
+    open && tab === "camera" && !lookup.isPending && !error,
+    handleSubmit,
+  );
 
   const sharedProps = {
     tab,
     manual,
-    onTabChange: setTab,
+    onTabChange: (t: "camera" | "manual") => {
+      setTab(t);
+      setError(null);
+    },
     onManualChange: setManual,
     onClose: handleClose,
+    onSubmit: handleSubmit,
+    videoRef,
+    cameraStatus,
+    isLooking: lookup.isPending,
+    error,
   };
 
   return (
